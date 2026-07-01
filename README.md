@@ -1,9 +1,27 @@
 # ULIP Inference API
 
+> Part of [FishFarm Robotics](https://github.com/FishFarm-robotics) — SRCP (Semantic Robotics Control Platform)
+>
+> **Contributor**: 김건우
+
 A small **FastAPI** serving layer for point-cloud ↔ text inference built on
 [ULIP](https://github.com/salesforce/ULIP) (a PointBERT-based multimodal model).
-It exposes two endpoints used by a fish-farm perception pipeline to match a
+It exposes two endpoints used by the fish-farm perception pipeline to match a
 natural-language prompt against reconstructed `.ply` objects.
+
+## Role in SRCP
+
+This module bridges natural language understanding and 3D scene perception:
+
+```
+Gemini (NLP) → target object text → ULIP Inference API → matched object + (x,y,z) → PRM path planner
+```
+
+- **Domain-adapted**: Fine-tuned on a custom dataset (Blender-rendered fish-farm
+  objects as dot images + ModelNet/ShapeNet) with batch=2, lr=1e-5.
+- **3D object matching**: Text Encoder produces a 512-dim vector from the prompt,
+  PointCloud Encoder produces 512-dim vectors from each `.ply` → cosine similarity
+  → argmax → target object with center coordinates.
 
 ## Endpoints (`Fastapi_INF.py`)
 
